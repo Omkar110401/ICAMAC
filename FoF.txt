@@ -1,0 +1,37 @@
+Talk 2: Faithful or Fabricated? (about 5:40)
+Slide 1: Title (0:10) Good morning. I am Omkar Joshi. This work asks whether LLM-generated recommendation explanations are faithful to the user's history.
+
+
+Slide 2: Motivation (0:30) LLMs now generate natural-language explanations for recommendations. A fluent explanation is not necessarily grounded. We define faithfulness as support from the memory the model was actually given, which can be checked claim by claim. Existing evaluation focuses on ranking accuracy, and few studies examine how memory representation affects explanation faithfulness. Our question is whether episodic, semantic or hybrid memory improves faithfulness over no memory.
+
+
+Slide 3: Research questions (0:20) We ask three questions. Does memory representation affect faithfulness? Does the effect generalize across models and domains? Is faithfulness associated with ranking quality? The study covers 16 conditions, 1,000 users and 123,411 verified claims.
+
+
+Slide 4: Experimental design (0:30) We compare None, Episodic, Semantic and Hybrid memory on MovieLens-25M and Yelp. The generators are Mistral 7B and Llama 3.1 8B, run locally at temperature zero. Only the memory block varies. The prompt, candidates, decoding and verification are fixed.
+
+
+Slide 5: Measuring faithfulness (0:40) Each explanation is split into atomic claims. An NLI model then checks each claim against the user's memory and labels it entailed, contradicted or unsupported. Our primary metric, groundedness, is the share of entailed claims. We evaluate faithfulness to the provided memory, not factual accuracy. We use NLI rather than an LLM judge to avoid known judge biases.
+
+
+Slide 6: Result 1 (0:35) Of 123,411 claims, 99.7% are unsupported or contradicted. Only 384 are supported. The rate is nearly identical on both datasets and across models and memory types, which points to the generation process rather than the data. "Unsupported" means the memory cannot confirm the claim, not that it is necessarily false.
+
+
+Slide 7: Interpreting the 99.7% (0:50) Some claims are ungroundable by construction. About 40% concern the item itself, such as its genre, which user memory does not describe. However, even user-focused claims are grounded only about 0.5% of the time. The None condition gives the clearest evidence of fabrication. The model is told that no history exists, yet 55 to 65% of its claims contradict this, with verifier confidence above 0.97.
+
+
+Slide 8: Semantic memory (0:30) Only semantic memory improves groundedness, by three to five and a half times over no memory, reaching about 0.8%. Episodic is indistinguishable from baseline, and Hybrid is the worst. Every semantic comparison is statistically significant.
+
+
+Slide 9: Model dependence (0:25) The benefit is model-dependent. Semantic memory clearly helps Mistral. For Llama, no memory performs best. The pooled improvement is therefore driven mainly by Mistral. One Llama cell has very few claims and should be read with caution.
+
+
+Slide 10: Ranking link (0:30) Faithfulness is unrelated to ranking quality. Correlations between per-user groundedness and NDCG are near zero, with a maximum absolute value of 0.05. Faithfulness cannot be inferred from ranking accuracy and must be evaluated directly.
+
+
+Slide 11: Limitations and validation (0:40) Limitations include two datasets, two small open-weight generators and rule-based memory. Hybrid also has the longest input, so conflicting signals cannot be separated from verifier difficulty with long inputs.
+We ran a partial validation on 232 claims, comparing three labelers: the author, an LLM judge and the NLI verifier. The author and the LLM judge agree strongly with each other, at 80.2% with a kappa of 0.65. Each agrees much less with the verifier: 45.7% (kappa 0.19) for the author and 52.6% (kappa 0.30) for the LLM judge.
+Both the author and the LLM judge found more claims supported than the verifier did, so the absolute rate depends on the verifier. However, a majority of claims were still not judged supported by any labeler. This is a partial check, not a full validation.
+
+
+Slide 12: Conclusions (0:25) Grounding is poor across all conditions, and fluency does not guarantee faithfulness. Semantic memory helps unevenly, and ranking quality does not predict faithfulness. We recommend direct verification of explanations, ideally with post-hoc NLI. Future work includes understanding the model differences and retrieval-grounded generation. Thank you. I welcome your questions.

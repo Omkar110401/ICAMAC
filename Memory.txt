@@ -1,0 +1,34 @@
+Talk 1: Memory Representation Matters (about 5:15)
+Slide 1: Title (0:10) Good morning. I am Omkar Joshi, an independent researcher from Nagpur. This work studies how a user's history should be represented to a language model for recommendation.
+
+
+Slide 2: Why memory representation? (0:40) In LLM-based recommenders, personalization depends on how the user's history is written into the prompt. It can be raw interactions, a summarized profile, or both. Prior work typically changes memory together with prompts, retrieval or architecture, so the effect of the representation alone is unclear. We found no controlled comparison of episodic, semantic and hybrid memory under a single fixed pipeline. Our research question is: holding everything else fixed, does the best memory representation depend on the LLM?
+
+
+Slide 3: Controlled framework (0:30) We built a controlled pipeline. The same user history is converted into four memory types. The prompt, candidate pool and order, decoding settings, output parser and metrics are all held fixed. The model ranks 50 candidates into a top ten. Because candidates are identical across conditions, comparisons are paired at the user level.
+
+
+Slide 4: Four memory configurations (0:35) We test four configurations.
+* None has no history and serves as the baseline.
+* Episodic uses the last 20 rated movies, in order.
+* Semantic uses a rule-based profile of the full history, with the number of ratings, average rating and top genres.
+* Hybrid combines both.
+Hybrid has the longest prompt, which we examine later as a possible confound.
+
+
+Slide 5: Experimental setup (0:25) We use MovieLens-100K and Amazon Movies, with 500 users each. We evaluate GPT-4o and Llama 3.1 8B, both at temperature zero and without fine-tuning. Each user's last ten interactions are held out and mixed with 40 random unseen items. We report HR, Recall and NDCG at 10, with paired bootstrap confidence intervals.
+
+
+Slide 6: Overall results (0:50) We have two main findings. First, memory always helps: all twelve paired intervals against no memory exclude zero. Second, there is no universal winner. GPT-4o performs best with Episodic memory, while Llama 3.1 8B performs best with Hybrid. The semantic profile is never the best configuration.
+
+
+Slide 7: Winners depend on the model (0:45) In a direct comparison of Hybrid and Episodic, GPT-4o is significantly better with Episodic on both datasets. For Llama, Hybrid is significantly better on MovieLens, by about 0.03 NDCG. On Amazon the interval includes zero, so that result is inconclusive. This suggests a stronger model can work from recent interactions alone, while a smaller model benefits from long-term preferences as well.
+
+
+Slide 8: Robustness to prompt length (0:40) To test whether Hybrid is simply a longer prompt, we shortened it to match the Episodic length and added Qwen2.5-7B. GPT-4o's Episodic advantage persists and increases, so it is not a length artifact. Qwen shows the same pattern. Llama's Hybrid advantage keeps its direction but is no longer significant, so we regard it as the less robust finding.
+
+
+Slide 9: Cost and limitations (0:25) GPT-4o costs about one cent per call at four to five seconds. The local models are free but take 80 to 90 seconds. Limitations include two primary models, two movie datasets and 500 users. Future work covers adaptive memory selection, larger evaluations and memory that updates over time.
+
+
+Slide 10: Takeaways (0:20) Every memory setup outperforms no memory, and no representation is best for all models. GPT-4o favors raw recent history, and Llama favors recent plus long-term. Memory representation should therefore be chosen jointly with the target LLM. Thank you. I welcome your questions.
